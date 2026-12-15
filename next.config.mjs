@@ -24,7 +24,6 @@ const nextConfig = {
     config.resolve.alias['@'] = srcDir;
     return config;
   },
-  experimental: { optimizePackageImports: ['motion'] },
   async headers() {
     if (isStatic) return [];
     return [

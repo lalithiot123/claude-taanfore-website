@@ -8,7 +8,7 @@ export default function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       className="wa-float"
-      aria-label="Enquire on WhatsApp"
+      aria-label="WhatsApp enquiry"
     >
       <WhatsAppIcon />
       <span>WhatsApp</span>

@@ -16,7 +16,7 @@ export default function Footer() {
             </p>
           </div>
           <div>
-            <h4>Explore</h4>
+            <p className="footer__title">Explore</p>
             <ul>
               {NAV_LINKS.map((l) => (
                 <li key={l.href}>
@@ -26,7 +26,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Connect</h4>
+            <p className="footer__title">Connect</p>
             <ul>
               <li>
                 <a href={generalEnquiryLink()} target="_blank" rel="noopener noreferrer">
@@ -48,7 +48,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Enquiries</h4>
+            <p className="footer__title">Enquiries</p>
             <ul>
               <li>
                 <a href={`tel:+${SITE.whatsapp}`}>{SITE.displayPhone}</a>

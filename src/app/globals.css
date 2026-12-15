@@ -287,6 +287,16 @@ p {
   place-items: center;
   background: radial-gradient(circle at 50% 45%, #14171d 0%, #080808 70%);
 }
+@keyframes preOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.04);
+  }
+}
+.preloader--out {
+  animation: preOut 0.7s var(--ease) forwards;
+}
 .preloader__inner {
   display: grid;
   gap: 18px;
@@ -461,6 +471,10 @@ p {
 
 .mobile-menu {
   position: fixed;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-16px);
+  transition: opacity 0.45s var(--ease), transform 0.45s var(--ease), visibility 0s 0.45s;
   inset: 0;
   z-index: 90;
   background: radial-gradient(circle at 80% 10%, rgba(201, 162, 75, 0.14), transparent 50%), rgba(8, 8, 8, 0.97);
@@ -1277,13 +1291,13 @@ a.contact-card:hover {
   grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
   gap: clamp(28px, 5vw, 64px);
 }
-.footer h4 {
+.footer__title {
   font-family: var(--sans);
   font-size: 0.72rem;
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--gold);
-  margin-bottom: 20px;
+  margin: 0 0 20px;
   font-weight: 600;
 }
 .footer ul {
@@ -1490,4 +1504,25 @@ a.contact-card:hover {
   .admin__thumb { grid-template-columns: 110px 1fr; align-items: center; }
   .admin__row { grid-template-columns: 1fr; }
   .admin__bar { flex-direction: column; align-items: stretch; }
+}
+
+/* ---------- Lightweight animations (no JS animation library) ---------- */
+.mobile-menu.is-open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.mobile-menu li { opacity: 0; transform: translateX(-24px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+.mobile-menu.is-open li { opacity: 1; transform: none; }
+
+.reveal { opacity: 0; transform: translateY(36px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+@keyframes riseIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+.rise { opacity: 0; animation: riseIn 1s var(--ease) forwards; }
+@keyframes artIn { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+.hero__art--in { animation: artIn 1.3s 0.3s var(--ease) both; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.page-in { animation: pageIn 0.6s var(--ease) both; }
+@keyframes gridIn { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+.grid-in { animation: gridIn 0.6s var(--ease) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .rise, .mobile-menu li { opacity: 1; transform: none; }
 }

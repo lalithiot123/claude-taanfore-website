@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import Logo from './Logo';
 import { WhatsAppIcon } from './Icons';
@@ -71,40 +70,24 @@ export default function Navbar() {
         </div>
       </header>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id="mobile-menu"
-            className="mobile-menu"
-            initial={{ opacity: 0, y: -16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <ul>
-              {NAV_LINKS.map((l, i) => (
-                <motion.li
-                  key={l.href}
-                  initial={{ opacity: 0, x: -24 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.1 + i * 0.07, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <Link href={l.href} className="m-link" aria-current={isActive(pathname, l.href) ? 'page' : undefined}>
-                    <small>0{i + 1}</small>
-                    {l.label}
-                  </Link>
-                </motion.li>
-              ))}
-            </ul>
-            <div className="mobile-menu__foot">
-              <a href={generalEnquiryLink()} target="_blank" rel="noopener noreferrer" className="btn btn--gold btn--block">
-                <WhatsAppIcon /> Enquire on WhatsApp
-              </a>
-              <span>{SITE.displayPhone}</span>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div id="mobile-menu" className={`mobile-menu ${open ? 'is-open' : ''}`} aria-hidden={!open} inert={!open}>
+        <ul>
+          {NAV_LINKS.map((l, i) => (
+            <li key={l.href} style={{ transitionDelay: open ? `${0.1 + i * 0.07}s` : '0s' }}>
+              <Link href={l.href} className="m-link" aria-current={isActive(pathname, l.href) ? 'page' : undefined}>
+                <small>0{i + 1}</small>
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="mobile-menu__foot">
+          <a href={generalEnquiryLink()} target="_blank" rel="noopener noreferrer" className="btn btn--gold btn--block">
+            <WhatsAppIcon /> Enquire on WhatsApp
+          </a>
+          <span>{SITE.displayPhone}</span>
+        </div>
+      </div>
     </>
   );
 }

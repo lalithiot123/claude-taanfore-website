@@ -41,6 +41,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
+        <noscript>
+          <style>{'.reveal,.rise{opacity:1!important;transform:none!important;animation:none!important}'}</style>
+        </noscript>
         <a href="#main" className="skip-link">
           Skip to content
         </a>

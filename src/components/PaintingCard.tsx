@@ -10,7 +10,7 @@ export default function PaintingCard({ painting, priority = false }: { painting:
   const href = `/collection/${encodeURIComponent(painting.id)}`;
   return (
     <article className="card">
-      <Link href={href} className="card__media" aria-label={`View ${painting.title}`}>
+      <Link href={href} className="card__media" aria-hidden="true" tabIndex={-1}>
         <PaintingImage
           src={painting.image_url}
           alt={`${painting.title} — Tanjore painting`}

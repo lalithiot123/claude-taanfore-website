@@ -70,7 +70,7 @@ export default async function PaintingPage({ params }: { params: Promise<Params>
         </nav>
 
         <div className="detail__grid">
-          <Reveal y={20}>
+          <Reveal>
             <div className="detail__media">
               <div className="detail__media-inner">
                 <PaintingImage
@@ -83,7 +83,7 @@ export default async function PaintingPage({ params }: { params: Promise<Params>
             </div>
           </Reveal>
 
-          <Reveal y={20} delay={0.1}>
+          <Reveal delay={0.1}>
             <div className="detail__info">
               <span className="eyebrow">{painting.category}</span>
               <h1>{painting.title}</h1>
