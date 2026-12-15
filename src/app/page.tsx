@@ -3,6 +3,7 @@ import Hero from '@/components/Hero';
 import Reveal from '@/components/Reveal';
 import PaintingCard from '@/components/PaintingCard';
 import PaintingImage from '@/components/PaintingImage';
+import CustomEnquiry from '@/components/CustomEnquiry';
 import { ArrowIcon, BrushIcon, FoilIcon, LotusIcon, TempleIcon, WhatsAppIcon } from '@/components/Icons';
 import { getPaintings } from '@/lib/paintings';
 import { generalEnquiryLink } from '@/lib/whatsapp';
@@ -144,6 +145,8 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      <CustomEnquiry />
 
       <section className="section" style={{ paddingTop: 0 }} aria-labelledby="cta-title">
         <div className="wrap">

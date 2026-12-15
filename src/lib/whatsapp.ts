@@ -14,3 +14,9 @@ export function paintingEnquiryLink(title: string): string {
 export function generalEnquiryLink(): string {
   return whatsappLink('Hello J Arts, I would like to know more about your Tanjore paintings.');
 }
+
+export function customEnquiryLink(): string {
+  return whatsappLink(
+    'Hello J Arts, I would like to enquire about a custom Tanjore painting.\n\nDeity / subject:\nPreferred size:\nFraming:\nRequired by (date):\n\nCould you please share details, timeline and pricing?',
+  );
+}

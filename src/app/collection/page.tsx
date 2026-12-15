@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Reveal from '@/components/Reveal';
+import CustomEnquiry from '@/components/CustomEnquiry';
 import CollectionGrid from '@/components/CollectionGrid';
 import { getPaintings } from '@/lib/paintings';
 import { SITE } from '@/lib/site';
@@ -44,6 +45,7 @@ export default async function CollectionPage() {
           <CollectionGrid paintings={paintings} />
         </div>
       </section>
+      <CustomEnquiry id="custom-collection" />
     </>
   );
 }

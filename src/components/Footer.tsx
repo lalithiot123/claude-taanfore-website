@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Logo from './Logo';
 import { WhatsAppIcon } from './Icons';
 import { NAV_LINKS, SITE } from '@/lib/site';
-import { generalEnquiryLink } from '@/lib/whatsapp';
+import { generalEnquiryLink, customEnquiryLink } from '@/lib/whatsapp';
 
 export default function Footer() {
   return (
@@ -31,6 +31,11 @@ export default function Footer() {
               <li>
                 <a href={generalEnquiryLink()} target="_blank" rel="noopener noreferrer">
                   WhatsApp
+                </a>
+              </li>
+              <li>
+                <a href={customEnquiryLink()} target="_blank" rel="noopener noreferrer">
+                  Custom paintings
                 </a>
               </li>
               <li>

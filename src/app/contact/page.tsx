@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Reveal from '@/components/Reveal';
+import CustomEnquiry from '@/components/CustomEnquiry';
 import { InstagramIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from '@/components/Icons';
 import { SITE } from '@/lib/site';
 import { generalEnquiryLink } from '@/lib/whatsapp';
@@ -87,6 +88,7 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+      <CustomEnquiry id="custom" />
     </>
   );
 }
