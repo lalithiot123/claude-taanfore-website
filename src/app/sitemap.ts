@@ -2,7 +2,8 @@ import type { MetadataRoute } from 'next';
 import { SITE } from '@/lib/site';
 import { getPaintings } from '@/lib/paintings';
 
-export const revalidate = 3600;
+
+export const dynamic = 'force-static';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const paintings = await getPaintings();

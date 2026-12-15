@@ -7,8 +7,11 @@ interface Props {
   priority?: boolean;
 }
 
+const STATIC = process.env.NEXT_PUBLIC_STATIC === '1';
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
 function canOptimise(src: string): boolean {
-  return src.startsWith('/');
+  return src.startsWith('/') && !STATIC;
 }
 
 /**
@@ -18,7 +21,7 @@ function canOptimise(src: string): boolean {
 export default function PaintingImage({ src, alt, sizes, priority }: Props) {
   return (
     <Image
-      src={src}
+      src={STATIC && src.startsWith('/') ? `${BASE}${src}` : src}
       alt={alt}
       fill
       sizes={sizes}
