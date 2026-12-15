@@ -19,11 +19,31 @@ export default async function HomePage() {
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: SITE.name,
-    url: SITE.url,
-    telephone: `+${SITE.whatsapp}`,
-    description: SITE.description,
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${SITE.url}/#org`,
+        name: SITE.name,
+        url: SITE.url,
+        logo: `${SITE.url}/icon.svg`,
+        image: `${SITE.url}/og-image.jpg`,
+        description: SITE.description,
+        telephone: `+${SITE.whatsapp}`,
+        contactPoint: { '@type': 'ContactPoint', telephone: `+${SITE.whatsapp}`, contactType: 'sales', availableLanguage: ['English'] },
+        ...(SITE.instagram ? { sameAs: [SITE.instagram] } : {}),
+      },
+      { '@type': 'WebSite', '@id': `${SITE.url}/#site`, url: SITE.url, name: SITE.name, inLanguage: 'en-IN', publisher: { '@id': `${SITE.url}/#org` } },
+      {
+        '@type': 'ItemList',
+        name: 'J Arts Tanjore paintings',
+        itemListElement: paintings.map((p, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          url: `${SITE.url}/collection/${encodeURIComponent(p.id)}`,
+          name: p.title,
+        })),
+      },
+    ],
   };
 
   return (
