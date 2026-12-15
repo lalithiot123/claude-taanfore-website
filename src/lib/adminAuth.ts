@@ -23,14 +23,20 @@ function safeEqual(a: string, b: string): boolean {
   return ab.length === bb.length && timingSafeEqual(ab, bb);
 }
 
-/** Up to two accepted passwords (ADMIN_PASSWORD and the optional ADMIN_PASSWORD_2); both come from server env vars. */
-export function checkPassword(input: string): boolean {
+/** Both passwords are required when ADMIN_PASSWORD_2 is set (otherwise just ADMIN_PASSWORD). Values come from server env vars only. */
+export function checkPasswords(first: string, second: string): boolean {
   if (!adminEnabled()) return false;
-  const accepted = [process.env.ADMIN_PASSWORD, process.env.ADMIN_PASSWORD_2].filter((p): p is string => Boolean(p && p.length >= 8));
-  // Compare HMACs so length differences don't leak through timing; check every password (no early exit).
-  let ok = false;
-  for (const real of accepted) ok = safeEqual(sign(`pw:${input}`), sign(`pw:${real}`)) || ok;
-  return ok;
+  const p1 = process.env.ADMIN_PASSWORD || '';
+  const p2 = process.env.ADMIN_PASSWORD_2 || '';
+  const needSecond = p2.length > 0;
+  // Compare HMACs so length differences don't leak through timing; evaluate both with no early exit.
+  const ok1 = safeEqual(sign(`pw1:${first}`), sign(`pw1:${p1}`));
+  const ok2 = needSecond ? safeEqual(sign(`pw2:${second}`), sign(`pw2:${p2}`)) : true;
+  return ok1 && ok2;
+}
+
+export function secondPasswordRequired(): boolean {
+  return (process.env.ADMIN_PASSWORD_2 || '').length > 0;
 }
 
 export function makeSessionValue(): string {
