@@ -25,6 +25,7 @@ Save makes **one commit to your GitHub repository** (`data/paintings.json` plus 
 | Name | Value |
 |---|---|
 | `ADMIN_PASSWORD` | a long password you choose (8+ characters) |
+| `ADMIN_PASSWORD_2` | optional second password; either one logs in |
 | `ADMIN_SESSION_SECRET` | any long random text |
 | `GITHUB_TOKEN` | the token from step 1 |
 | `GITHUB_REPO` | `lalithiot123/claude-taanfore-website` |
