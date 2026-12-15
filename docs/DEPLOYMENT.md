@@ -9,7 +9,7 @@ This site is a **Next.js server application**, so it needs Hostinger's **Node.js
 
 Basic shared hosting plans (and PHP/WordPress-only setups) should **not** be assumed to run it — confirm "Node.js web apps" is listed for the plan before you buy. VPS also works but needs manual command-line setup.
 
-Why not static export? Collection data is read from Supabase and pages refresh automatically (ISR) and image optimisation runs on the server, so the app uses Next.js `output: 'standalone'`, which Hostinger runs natively. Supabase works unchanged because it is called over HTTPS using the public anon key.
+Why not static export? The `/admin` editor needs server-side API routes and image optimisation runs on the server, so the app uses Next.js `output: 'standalone'`, which Hostinger runs natively.
 
 Sources: Hostinger docs — https://docs.hostinger.com/node.js/creating-an-app and https://docs.hostinger.com/node.js/overview
 
@@ -27,14 +27,13 @@ Sources: Hostinger docs — https://docs.hostinger.com/node.js/creating-an-app a
 ## 3. Step by step
 
 1. Push this project to GitHub (private repo is fine).
-2. Complete the Supabase setup in `README.md` and copy the URL and anon key.
+2. Read `docs/ADMIN.md` and create the GitHub token for the admin editor.
 3. In **hPanel → Websites → Add Website → Node.js web app**, connect GitHub, authorise access to the repository and select it and the `main` branch.
 4. Choose **Node.js 22**, keep the auto-detected Next.js preset and build command.
 5. Open **Environment variables** and add (see `.env.example`):
-   - `NEXT_PUBLIC_SUPABASE_URL`
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
    - `NEXT_PUBLIC_SITE_URL` (e.g. `https://www.yourdomain.com`)
    - `NEXT_PUBLIC_WHATSAPP_NUMBER` = `919980874444`
+   - `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `GITHUB_TOKEN`, `GITHUB_REPO` (`lalithiot123/claude-taanfore-website`), `GITHUB_BRANCH` (`main`) — see `docs/ADMIN.md`
    - optional: `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_INSTAGRAM_URL`, `NEXT_PUBLIC_CONTACT_ADDRESS`
 
    Hostinger makes these available at build and runtime and keeps them between deploys. Add them **before** the first build (or redeploy afterwards), since `NEXT_PUBLIC_*` values are compiled in.
@@ -52,12 +51,12 @@ Sources: Hostinger docs — https://docs.hostinger.com/node.js/creating-an-app a
 
 ## 5. Updating the site later
 
-- **Paintings, titles, prices, descriptions:** edit in Supabase — live within about a minute, no deploy.
+- **Paintings, titles, prices, descriptions:** use `/admin` and press Save — it commits to GitHub and Hostinger redeploys (1–3 minutes).
 - **Code or design changes:** commit and push to `main`. Hostinger's GitHub integration pulls the commit, installs, builds and restarts automatically (auto-deployment is on by default and can be paused or redeployed manually in the dashboard). A failed build keeps the previous version running and you can roll back from the Deployments list.
 
 ## 6. Troubleshooting
 
 - *"Failed to build"* — open the build log; run `npm run build` locally first to reproduce.
-- *Images from Supabase don't show* — confirm `NEXT_PUBLIC_SUPABASE_URL` was set **before** the build, the bucket is public and the row's `image_url` is the public URL.
-- *Starter paintings still showing* — the `paintings` table is empty or the env variables are missing.
+- *Admin says it is not set up* — `ADMIN_PASSWORD` (8+ characters) is missing; add it and redeploy.
+- *Admin save fails* — check `GITHUB_TOKEN` permissions and `GITHUB_REPO` / `GITHUB_BRANCH`.
 - *Site slow after idle* — Hostinger can pause apps without traffic and restarts them on the next request.

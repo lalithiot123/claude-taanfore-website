@@ -1,12 +1,12 @@
 # J Arts — Tanjore Painting Gallery
 
-A premium black-and-gold gallery website for **J Arts**, built with **Next.js 15 (App Router)**, **Supabase** (database + image storage) and **Motion** (animations). Designed to be deployed on **Hostinger Node.js hosting** straight from GitHub.
+A premium black-and-gold gallery website for **J Arts**, built with **Next.js 15 (App Router)** and **Motion** (animations). Designed to be deployed on **Hostinger Node.js hosting** straight from GitHub.
 
 - Pages: Home, Collection, painting detail, About Us, Contact
 - Every painting has a **WhatsApp enquiry** button with a pre-filled message (number `9980874444`)
-- Paintings load **dynamically from Supabase**; without Supabase the bundled starter catalogue is shown
+- Paintings live in `data/paintings.json` (images in `public/paintings/`) and are managed from a password-protected **/admin** page
 - SEO: per-page titles/descriptions, Open Graph, JSON-LD, `sitemap.xml`, `robots.txt`
-- Performance: WebP/AVIF via Next image optimiser, lazy loading, ISR (pages refresh every 60 s)
+- Performance: WebP/AVIF via Next image optimiser, lazy loading, static pages
 
 ## Quick start
 
@@ -29,37 +29,22 @@ npm start          # node .next/standalone/server.js  (PORT env var supported)
 ```
 src/app/            routes (layout, home, collection, collection/[id], about, contact, sitemap, robots)
 src/components/     Navbar, Hero, PaintingCard, CollectionGrid, Reveal, Footer, WhatsAppFloat …
-src/lib/            supabase.ts (client), paintings.ts (data access + fallback), whatsapp.ts, site.ts, sampleData.ts
-public/paintings/   starter painting images (WebP)
-supabase/schema.sql database table, RLS policy, storage bucket
+src/lib/            paintings.ts (reads data/paintings.json), catalogueStore.ts (admin saves), adminAuth.ts, whatsapp.ts, site.ts
+data/paintings.json the catalogue (title, description, image_url, price, category)
+public/paintings/   painting images (WebP)
+src/app/admin       /admin editor + src/app/api/admin (login, image, catalogue)
 scripts/            prepare-images.mjs (photo -> WebP helper), postbuild.mjs
 docs/DEPLOYMENT.md  Hostinger deployment guide
+docs/ADMIN.md       how to use and set up /admin
 ```
 
 ## Environment variables
 
-See `.env.example`. **Only public values are used** — the Supabase *anon* key (read-only through Row Level Security). **Never** add the `service_role` key anywhere in this project.
+See `.env.example`. Public settings (`NEXT_PUBLIC_*`) are baked in at build time. The admin secrets (`ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `GITHUB_TOKEN`) are server-side only — never prefix them with `NEXT_PUBLIC_` and never commit them.
 
-| Variable | Purpose |
-|---|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon/publishable key |
-| `NEXT_PUBLIC_SITE_URL` | Your live domain (sitemap, canonical, Open Graph) |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Digits only with country code, default `919980874444` |
-| `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_INSTAGRAM_URL`, `NEXT_PUBLIC_CONTACT_ADDRESS` | Optional; show on Contact page/footer when set |
+## Managing paintings
 
-`NEXT_PUBLIC_*` values are baked in **at build time**, so change them → redeploy.
-
-## Supabase setup (10 minutes)
-
-1. Create a project at [supabase.com](https://supabase.com).
-2. **SQL Editor** → paste `supabase/schema.sql` → Run. This creates the `paintings` table (`id, title, description, image_url, price, category`), a read-only public policy and a public `paintings` storage bucket.
-3. **Storage → paintings** → upload your images (WebP/JPEG, about 1000×1250 px, under ~400 KB is ideal). Copy each file's public URL.
-4. **Table Editor → paintings → Insert row**: fill title, description, `image_url` (the public URL), category, and optionally `price` (leave empty to hide the price; the page then says "Pricing shared on enquiry").
-5. **Project Settings → API**: copy the *Project URL* and the *anon public* key into Hostinger's environment variables (and `.env.local` for local work).
-6. Within about a minute the website shows your rows. The starter catalogue appears only while the table is empty.
-
-To add, edit or remove a painting later you only touch Supabase — no code change or redeploy.
+Open `/admin`, log in, edit titles / descriptions / prices / categories, add or remove paintings (with image upload), reorder, and press **Save changes**. The change is committed to GitHub and Hostinger redeploys automatically. Setup and usage: `docs/ADMIN.md`.
 
 ## Updating the website
 
@@ -67,5 +52,5 @@ Push to the branch connected on Hostinger; it rebuilds and redeploys automatical
 
 ## Notes
 
-- The bundled starter paintings are in `src/lib/sampleData.ts`; titles and descriptions there are written from the artworks and can be edited.
+- You can also edit `data/paintings.json` by hand and push to GitHub.
 - Contact details (email, Instagram, address) show "coming soon" placeholders until you set the matching env variables.
