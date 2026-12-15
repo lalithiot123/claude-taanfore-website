@@ -1,16 +1,7 @@
-import { URL, fileURLToPath } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const srcDir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'src');
-
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const remotePatterns = [];
-if (supabaseUrl) {
-  try {
-    const u = new URL(supabaseUrl);
-    remotePatterns.push({ protocol: 'https', hostname: u.hostname, pathname: '/storage/v1/object/public/**' });
-  } catch {}
-}
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -20,7 +11,6 @@ const nextConfig = {
   reactStrictMode: true,
   images: {
     formats: ['image/avif', 'image/webp'],
-    remotePatterns,
     deviceSizes: [360, 480, 640, 828, 1080, 1440, 1920],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },

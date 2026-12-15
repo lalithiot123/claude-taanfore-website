@@ -8,18 +8,11 @@ interface Props {
 }
 
 function canOptimise(src: string): boolean {
-  if (src.startsWith('/')) return true;
-  const supa = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  if (!supa) return false;
-  try {
-    return new URL(src).hostname === new URL(supa).hostname;
-  } catch {
-    return false;
-  }
+  return src.startsWith('/');
 }
 
 /**
- * Fills its (positioned) parent. Local and Supabase Storage images go through the
+ * Fills its (positioned) parent. Images go through the
  * Next.js optimiser (AVIF/WebP, responsive sizes). Any other host is rendered as-is.
  */
 export default function PaintingImage({ src, alt, sizes, priority }: Props) {

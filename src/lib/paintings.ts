@@ -1,36 +1,19 @@
-import { getSupabase } from './supabase';
-import { SAMPLE_PAINTINGS } from './sampleData';
+import data from '../../data/paintings.json';
 import type { Painting } from './types';
 
-const COLUMNS = 'id,title,description,image_url,price,category';
-
-function normalise(row: Record<string, unknown>): Painting {
-  return {
-    id: String(row.id),
-    title: String(row.title ?? 'Untitled'),
-    description: String(row.description ?? ''),
-    image_url: String(row.image_url ?? ''),
-    price: row.price === null || row.price === undefined ? null : Number(row.price),
-    category: String(row.category ?? 'Tanjore'),
-  };
-}
-
-/** All paintings — from Supabase when configured, otherwise demo data. */
+/**
+ * The catalogue lives in data/paintings.json (edited through /admin, which commits
+ * the change to GitHub so the host redeploys). Images live in public/paintings/.
+ */
 export async function getPaintings(): Promise<Painting[]> {
-  const supabase = getSupabase();
-  if (!supabase) return SAMPLE_PAINTINGS;
-  try {
-    const { data, error } = await supabase
-      .from('paintings')
-      .select(COLUMNS)
-      .order('created_at', { ascending: false });
-    if (error) throw error;
-    if (!data || data.length === 0) return SAMPLE_PAINTINGS;
-    return data.map(normalise);
-  } catch (err) {
-    console.error('[paintings] Supabase fetch failed, using demo data:', err);
-    return SAMPLE_PAINTINGS;
-  }
+  return (data as Painting[]).map((p) => ({
+    id: String(p.id),
+    title: String(p.title ?? 'Untitled'),
+    description: String(p.description ?? ''),
+    image_url: String(p.image_url ?? ''),
+    price: p.price === null || p.price === undefined || (p.price as unknown) === '' ? null : Number(p.price),
+    category: String(p.category ?? 'Tanjore'),
+  }));
 }
 
 export async function getPainting(id: string): Promise<Painting | null> {

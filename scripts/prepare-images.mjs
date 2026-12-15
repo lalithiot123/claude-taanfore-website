@@ -2,7 +2,7 @@
  * One-off helper used to turn the original JPEG photos into web-ready WebP
  * (4:5 canvas on a dark ground, nothing cropped except room backgrounds).
  * Usage: node scripts/prepare-images.mjs <input-dir>
- * Not needed for day-to-day work: upload new images through Supabase Storage instead.
+ * Not needed for day-to-day work: add new paintings through the /admin page instead.
  */
 import sharp from 'sharp';
 import { join } from 'node:path';
