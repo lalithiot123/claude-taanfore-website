@@ -1,4 +1,6 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath, revalidateTag } from 'next/cache';
+import { CATALOGUE_TAG } from '@/lib/paintings';
 import { isAuthed } from '@/lib/adminAuth';
 import { readCatalogue, saveCatalogue } from '@/lib/catalogueStore';
 
@@ -25,6 +27,9 @@ export async function PUT(req: Request) {
       images[p] = Buffer.from(String(b64), 'base64');
     }
     const { paintings, mode } = await saveCatalogue(body.paintings, images);
+    // Refresh the public pages right away (text edits show in seconds; new photos appear after the rebuild).
+    revalidateTag(CATALOGUE_TAG);
+    revalidatePath('/', 'layout');
     return NextResponse.json({ ok: true, paintings, mode });
   } catch (e) {
     const msg = e instanceof Error ? e.message : 'Save failed.';

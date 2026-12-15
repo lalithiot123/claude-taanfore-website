@@ -26,7 +26,7 @@ export default function PaintingImage({ src, alt, sizes, priority }: Props) {
       fill
       sizes={sizes}
       priority={priority}
-      quality={80}
+      quality={90}
       unoptimized={!canOptimise(src)}
       style={{ objectFit: 'cover' }}
     />
